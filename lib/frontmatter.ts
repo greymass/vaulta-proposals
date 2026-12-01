@@ -493,11 +493,23 @@ export function validateFrontmatter(
         if (typeof fm.resolution !== 'string' || !TXID_PATTERN.test(fm.resolution)) {
             errors.push('status Executed requires resolution: a 64-hex txid')
         } else if (Array.isArray(fm.msigs)) {
-            const executedTxids = (fm.msigs as MsigRef[])
-                .filter((m) => m.status === 'executed' && m.txid)
-                .map((m) => m.txid)
-            if (executedTxids.length > 0 && !executedTxids.includes(fm.resolution)) {
-                errors.push('resolution must match an executed msig entry txid')
+            const msigs = fm.msigs as MsigRef[]
+            const superseded = new Set(
+                msigs.flatMap((m) =>
+                    m.supersedes ? [`${m.supersedes.proposer}/${m.supersedes.proposal}`] : [],
+                ),
+            )
+            const unfinished = msigs.some(
+                (m) => m.status !== 'executed' && !superseded.has(`${m.proposer}/${m.proposal}`),
+            )
+            if (unfinished) {
+                errors.push(
+                    'status Executed requires every msigs entry to be executed or superseded by a later entry',
+                )
+            }
+            const lastTxid = msigs.filter((m) => m.status === 'executed' && m.txid).at(-1)?.txid
+            if (lastTxid !== undefined && fm.resolution !== lastTxid) {
+                errors.push('resolution must match the txid of the last executed msig entry')
             }
         }
     } else if (fm.resolution !== undefined) {

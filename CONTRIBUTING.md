@@ -60,6 +60,19 @@ A proposed transaction expires six months after it is proposed, which gives prod
 
 Status changes are pull requests too. The git history is the audit trail for how a proposal moved from `Draft` through to `Executed` (or `Rejected`/`Withdrawn`).
 
+### Recording an executed msig
+
+Once producers execute a proposal's msig, `bun run verify <vp>` fails on that entry with a status mismatch that names the `eosio.msig::exec` transaction. Record the execution in one pull request that changes frontmatter only:
+
+1. On the `msigs` entry, set `status: executed` and add `txid` with the id of the exec transaction.
+2. When every step has executed (each `msigs` entry is `executed`, or is a `cancelled` or `expired` entry that a later entry supersedes), set the proposal's `status` to `Executed` and add `resolution` with the txid of the last executed entry. A proposal with a `planned` or `active` entry stays `Proposed`.
+3. Restamp `source` in each translation with the output of `git hash-object proposals/<dir>/proposal.md`. A status change needs no retranslation.
+4. Run `bun run verify <vp>`, which compares the recorded txid and the executed actions against the chain, then `bun run index`.
+
+`bun run index` reads every proposal directory in the working tree, untracked drafts included. Build the index for a status change from a checkout that holds only merged proposals, so the pull request's `index.json` lists nothing else.
+
+VPS-1 freezes the English body and `assets/` once the proposal's `status` is `Executed`. Translations stay open to correction.
+
 ## Review expectations
 
 Maintainers check completeness and technical accuracy; approval happens on-chain. Block producers signal approval by signing the msig, not by reviewing on GitHub.
