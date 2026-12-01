@@ -40,6 +40,7 @@ question; this file only routes.
 | Produce or refresh translations | `skills/translate-proposal/SKILL.md` |
 | Review a proposal before submission | `skills/review-proposal/SKILL.md` |
 | Change a proposal's status | `skills/translate-proposal/SKILL.md` (restamp `source`), then `bun run verify && bun run index` |
+| Record an executed msig | `CONTRIBUTING.md`, "Recording an executed msig" |
 
 ## Commands
 

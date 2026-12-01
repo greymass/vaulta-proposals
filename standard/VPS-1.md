@@ -18,7 +18,7 @@ A proposal's `status` field is one of:
 - **Draft**: still being written and not ready for review.
 - **Review**: open for community and BP review; no msig has been submitted.
 - **Proposed**: submitted on-chain as an `eosio.msig` proposal awaiting BP signatures.
-- **Executed**: signed and executed on-chain.
+- **Executed**: signed and executed on-chain. A proposal with several `msigs` entries reaches `Executed` once every step has executed: each entry is `executed`, or is an `expired` or `cancelled` entry that a later entry supersedes.
 - **Rejected**: did not gain enough support; will not proceed.
 - **Withdrawn**: withdrawn by its authors before execution.
 - **Superseded**: replaced by one or more later proposals.
@@ -59,7 +59,7 @@ Every proposal begins with a YAML frontmatter block delimited by `---` lines. Th
 - **`documents`** (optional, list, may be empty): declares the proposal as a document set. Each entry is a path relative to the proposal directory of the form `documents/<stem>.md`, where the stem matches `[a-z0-9-]+` and is the document's identifier. The list is ordered, and its order is the set's order. Every listed file must exist, and a duplicate entry is an error. A proposal without the field, or with an empty list, is a single-document proposal. See Document Sets for what listing a document means.
 - **`replaces`** (optional, list): `VP-NNNN` identifiers of proposals this one replaces.
 - **`superseded-by`** (optional, list): `VP-NNNN` identifiers of proposals that replace this one. Allowed only when `status` is `Superseded`, and required to be non-empty in that case. `replaces` and `superseded-by` are reciprocal: if A's `replaces` lists B, B's `superseded-by` must list A, and vice versa.
-- **`resolution`** (optional, string): a 64-hex txid. Allowed only when `status` is `Executed`, and required in that case. When the proposal also has `msigs` entries with `status: executed`, `resolution` must match one of their `txid` values.
+- **`resolution`** (optional, string): a 64-hex txid. Allowed only when `status` is `Executed`, and required in that case. When the proposal also has `msigs` entries with `status: executed`, `resolution` must match the `txid` of the last of them, the transaction that completed the enactment.
 - **`excerpt`** (optional, string): supplies the proposal's index-card excerpt directly. It is 280 characters or fewer, counted in Unicode code points; a single paragraph, so any newline is an error; and plain text, so backticks, square brackets, and `{@` are errors. Omit it and the excerpt falls back to the extraction from `Summary`'s first paragraph.
 - **`revisions`** (optional, list): a record of authored changes to the proposal. Each entry is a mapping of `version` (an integer, starting at 1 and increasing by exactly 1 with each entry), `date` (a `YYYY-MM-DD` date, non-decreasing across the list and never earlier than `created`), and `summary` (a single line of plain text, 1 to 140 characters counted in Unicode code points, under the same plain-text rule as `excerpt`). No other keys are allowed within an entry. When the field is present, the list holds at least one entry; an empty list is an error. See Revisions for what a revision entry is and when to add one.
 

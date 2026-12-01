@@ -1,5 +1,5 @@
 {
-    "generated": "2026-11-26T19:54:25.305Z",
+    "generated": "2026-12-01T19:32:32.495Z",
     "proposals": [
         {
             "vp": "VP-0001",
@@ -337,7 +337,7 @@
             "vp": "VP-0005",
             "title": "Raise the Inline Action Size Limit",
             "standard": "VPS-1",
-            "status": "Proposed",
+            "status": "Executed",
             "authors": [
                 "Aaron Cox (Greymass)"
             ],
@@ -355,10 +355,11 @@
                     "title": "Set max_inline_action_size to 1,048,576 bytes, leaving every other chain parameter at its value"
                 },
                 {
-                    "status": "active",
+                    "status": "executed",
                     "proposer": "aaron",
                     "proposal": "vp5setparam2",
                     "commit": "19f2a547071ff0bfac2f0d7e4b365d4729f5777d",
+                    "txid": "45862b7003b7f0bd25575ff02923693df4c52c3afc63a08ac4285ec38cd65c8b",
                     "title": "Set max_inline_action_size to 1,048,576 bytes, leaving every other chain parameter at its value",
                     "supersedes": {
                         "proposer": "aaron",
@@ -368,6 +369,7 @@
             ],
             "sentiment": [],
             "requires": [],
+            "resolution": "45862b7003b7f0bd25575ff02923693df4c52c3afc63a08ac4285ec38cd65c8b",
             "slug": "vp-0005-inline-action-size",
             "path": "proposals/vp-0005-inline-action-size/proposal.md",
             "updated": "2026-11-26",

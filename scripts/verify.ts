@@ -103,8 +103,9 @@ async function verifyMsigs(frontmatter: ProposalFrontmatter, slug: string): Prom
         const mismatches = compareActions(local, onchain.transaction.actions)
         const expected = expectedProposalStatus(ref.status)
         if (onchain.status !== expected) {
+            const trx = onchain.trxId ? ` in transaction ${onchain.trxId}` : ''
             mismatches.push(
-                `status: frontmatter ${ref.status} expects ${expected}, chain has ${onchain.status}`,
+                `status: frontmatter ${ref.status} expects ${expected}, chain has ${onchain.status}${trx}`,
             )
         }
         if (ref.status === 'executed' && onchain.trxId !== ref.txid) {

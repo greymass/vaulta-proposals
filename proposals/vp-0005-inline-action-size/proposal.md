@@ -2,7 +2,7 @@
 vp: VP-0005
 title: Raise the Inline Action Size Limit
 standard: VPS-1
-status: Proposed
+status: Executed
 authors:
     - Aaron Cox (Greymass)
 created: 2026-10-20
@@ -15,16 +15,18 @@ msigs:
       proposal: vp5setparams
       commit: 718e51bd2fc1877faa57c1c973eff11d74e749eb
       title: Set max_inline_action_size to 1,048,576 bytes, leaving every other chain parameter at its value
-    - status: active
+    - status: executed
       proposer: aaron
       proposal: vp5setparam2
       commit: 19f2a547071ff0bfac2f0d7e4b365d4729f5777d
+      txid: 45862b7003b7f0bd25575ff02923693df4c52c3afc63a08ac4285ec38cd65c8b
       title: Set max_inline_action_size to 1,048,576 bytes, leaving every other chain parameter at its value
       supersedes:
           proposer: aaron
           proposal: vp5setparams
 sentiment: []
 requires: []
+resolution: 45862b7003b7f0bd25575ff02923693df4c52c3afc63a08ac4285ec38cd65c8b
 ---
 
 # Raise the Inline Action Size Limit

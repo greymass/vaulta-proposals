@@ -160,6 +160,48 @@ describe('validateFrontmatter v2', () => {
             validateFrontmatter({ ...valid(), resolution: txid }, SLUG).errors.length,
         ).toBeGreaterThan(0) // forbidden when not Executed
     })
+    test('Executed needs every step executed or superseded, and the last txid as resolution', () => {
+        const first = 'b'.repeat(64)
+        const last = 'c'.repeat(64)
+        const step = (proposal: string, status: string, txid?: string) => ({
+            proposer: 'greymassfuel',
+            proposal,
+            commit: COMMIT,
+            status,
+            ...(txid && { txid }),
+        })
+        const executed = (msigs: unknown[], resolution: string) =>
+            validateFrontmatter({ ...valid(), status: 'Executed', msigs, resolution }, SLUG).errors
+        expect(
+            executed([step('stepone', 'executed', first), step('steptwo', 'executed', last)], last),
+        ).toEqual([])
+        expect(
+            executed([step('stepone', 'executed', first), step('steptwo', 'executed', last)], first)
+                .length,
+        ).toBeGreaterThan(0)
+        expect(
+            executed([step('stepone', 'executed', first), { status: 'planned' }], first).length,
+        ).toBeGreaterThan(0)
+        expect(
+            executed([step('stepone', 'executed', first), step('steptwo', 'active')], first).length,
+        ).toBeGreaterThan(0)
+        expect(
+            executed([step('stepone', 'cancelled'), step('steptwo', 'executed', last)], last)
+                .length,
+        ).toBeGreaterThan(0)
+        expect(
+            executed(
+                [
+                    step('stepone', 'cancelled'),
+                    {
+                        ...step('steptwo', 'executed', last),
+                        supersedes: { proposer: 'greymassfuel', proposal: 'stepone' },
+                    },
+                ],
+                last,
+            ),
+        ).toEqual([])
+    })
 })
 
 describe('checkRevisions (via validateFrontmatter)', () => {
